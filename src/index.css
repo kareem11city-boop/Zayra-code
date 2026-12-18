@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-arabic: 'Cairo', system-ui, -apple-system, sans-serif;
+    --font-latin: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Light Atelier Mode (Pearl Ivory & Charcoal Ink) */
+    --bg-canvas: #FAF8F4;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #F2EFE9;
+    --text-primary: #171614;
+    --text-secondary: #68635B;
+    --accent-copper: #B86B43;
+    --accent-copper-light: #C87D55;
+    --border-hairline: rgba(23, 22, 20, 0.09);
+  }
+
+  .dark {
+    /* Dark Luxury Mode (Charcoal, Warm Copper & Pearl Ivory) */
+    --bg-canvas: #0E0E10;
+    --bg-surface: #16161A;
+    --bg-elevated: #1E1E24;
+    --text-primary: #F5F2EB;
+    --text-secondary: #A19E95;
+    --accent-copper: #C87D55;
+    --accent-copper-light: #D99B72;
+    --border-hairline: rgba(245, 242, 235, 0.08);
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+
+  html[dir="ltr"] {
+    font-family: var(--font-latin);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums-data {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 125, 85, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 125, 85, 0.45);
+}
+
+/* Zayra Atelier Glass & Surface Helpers */
+.atelier-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.atelier-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+.glass-panel {
+  background: rgba(22, 22, 26, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 242, 235, 0.08);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(23, 22, 20, 0.08);
+}
+
+.copper-glow {
+  box-shadow: 0 10px 30px -10px rgba(200, 125, 85, 0.28), 0 0 0 1px rgba(200, 125, 85, 0.14);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "RestoViral AI - Social Media Marketing & Viral Content Platform",
+  "description": "Intelligent social-media marketing and viral content platform for restaurants, cafes, and food businesses with AI content generation, smart scheduler, comment radar, and multi-platform publishing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

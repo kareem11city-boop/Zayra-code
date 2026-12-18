@@ -1,0 +1,1657 @@
+You are a senior full-stack engineer, AI product architect, UI/UX designer, and SaaS systems architect.
+
+Your task is to BUILD a complete, production-ready web application called:
+
+# RESTOVIRAL AI
+### Intelligent Social Media Marketing & Viral Content Platform
+
+Do not create a static landing page, a simple prototype, or a visual-only mockup.
+
+Build a real, functional, scalable web application with a professional SaaS architecture, real authentication flow, persistent data models, API-ready integrations, AI workflows, dashboard navigation, settings, analytics, content generation, scheduling architecture, and social-media account management.
+
+The application must be designed so that real APIs can be connected without rebuilding the frontend architecture.
+
+---
+
+# 1. PRODUCT VISION
+
+RestoViral AI is an intelligent social-media management and AI marketing platform designed for:
+
+- Restaurants
+- Cafés
+- Food businesses
+- Content creators
+- Freelancers
+- Online stores
+- Small businesses
+- Local brands
+- Marketing agencies
+
+The platform should help users:
+
+1. Understand their brand identity.
+2. Generate viral content ideas.
+3. Generate captions, hooks, titles, hashtags, and creative concepts.
+4. Generate visual content concepts and designs.
+5. Plan and schedule social-media posts.
+6. Monitor comments and messages.
+7. Suggest intelligent replies.
+8. Analyze social-media performance.
+9. Create advertising campaign strategies.
+10. Manage multiple social-media accounts from one dashboard.
+11. Continuously discover trends and content opportunities using AI.
+
+The product should feel like a premium AI SaaS product rather than a generic admin dashboard.
+
+---
+
+# 2. CORE DESIGN PRINCIPLES
+
+The application must follow these principles:
+
+- Modern SaaS UI
+- Premium technology-company aesthetic
+- Clean and minimal interface
+- Fast interactions
+- Excellent Arabic RTL support
+- Full responsive design
+- Mobile-first compatibility
+- Dark mode and light mode
+- Accessible UI
+- Clear information hierarchy
+- Smooth micro-interactions
+- Professional empty states
+- Skeleton loading states
+- Toast notifications
+- Confirmation dialogs
+- Error handling
+- Optimistic UI where appropriate
+- No unnecessary visual clutter
+
+The interface language should default to Arabic.
+
+The application must fully support:
+
+Arabic RTL
+English LTR
+
+The user must be able to switch between Arabic and English from Settings.
+
+---
+
+# 3. VISUAL IDENTITY
+
+Create a distinctive visual identity for RestoViral AI.
+
+Use a modern AI/SaaS visual language.
+
+Suggested visual direction:
+
+- Dark background option
+- Clean light background option
+- Vibrant primary accent
+- Subtle gradients
+- Soft shadows
+- Glassmorphism used carefully
+- Rounded cards
+- High-quality typography
+- Strong dashboard hierarchy
+- Professional charts
+- Smooth transitions
+
+Do NOT overuse gradients, glass effects, or animations.
+
+The interface must look suitable for a serious commercial SaaS product.
+
+Use a professional Arabic font such as:
+
+- Cairo
+or
+- Tajawal
+
+Use an equivalent modern sans-serif font for English.
+
+---
+
+# 4. APPLICATION STRUCTURE
+
+Create the following major application areas:
+
+1. Authentication
+2. Onboarding
+3. Main Dashboard
+4. Brand Identity / Content Studio
+5. Design & Media Studio
+6. Marketing & Paid Advertising
+7. AI Interactive Manager
+8. Comment & Message Radar
+9. Smart Publishing Calendar
+10. Social Account Connections
+11. Real-Time Analytics
+12. Notifications
+13. Settings
+14. User Profile
+15. Workspace / Brand Management
+
+Use a persistent application shell:
+
+- Sidebar
+- Top navigation
+- Workspace selector
+- Notification center
+- User profile menu
+- Theme switcher
+- Language switcher
+
+On desktop:
+
+Sidebar + main content area.
+
+On mobile:
+
+Collapsible sidebar / bottom navigation where appropriate.
+
+---
+
+# 5. AUTHENTICATION
+
+Implement a real authentication architecture.
+
+Primary authentication:
+
+- Google OAuth / Google Sign-In
+
+The login screen should contain:
+
+- RestoViral AI logo
+- Short product description
+- "Continue with Google"
+- Language switcher
+- Theme switcher
+- Terms and privacy links
+
+After authentication, first-time users must be sent to onboarding.
+
+Returning users should go directly to the dashboard.
+
+Architecture must be prepared for future authentication methods such as:
+
+- Email/password
+- Magic links
+- Additional OAuth providers
+
+Never expose secrets or API keys in client-side code.
+
+---
+
+# 6. ONBOARDING
+
+Create a multi-step onboarding wizard.
+
+Step 1:
+Business type
+
+Examples:
+
+- Restaurant
+- Café
+- Content Creator
+- Freelancer
+- Online Store
+- Local Business
+- Marketing Agency
+- Other
+
+Step 2:
+Brand information
+
+Fields:
+
+- Brand name
+- Industry
+- Specialty
+- Location
+- Website
+- Short business description
+
+Step 3:
+Target audience
+
+Fields:
+
+- Age range
+- Gender preference if relevant
+- Location
+- Interests
+- Customer type
+- Main customer problems
+- Customer goals
+
+Step 4:
+Brand voice
+
+Allow selection/customization:
+
+- Professional
+- Friendly
+- Funny
+- Bold
+- Luxury
+- Casual
+- Educational
+- Energetic
+- Emotional
+- Custom
+
+Also allow:
+
+- Preferred language
+- Emoji usage
+- Formality level
+- Content style
+
+Step 5:
+Content strategy
+
+Fields:
+
+- Video series
+- Content pillars
+- Main products
+- Main services
+- Promotional goals
+- Content frequency
+- Preferred platforms
+
+Step 6:
+AI Brand Analysis
+
+The AI should generate a structured Brand Identity Profile containing:
+
+- Brand summary
+- Audience summary
+- Brand personality
+- Tone of voice
+- Content pillars
+- Suggested content formats
+- Recommended posting strategy
+- Suggested hooks
+- Suggested CTA style
+- Competitive positioning ideas
+- Content opportunities
+
+Allow the user to edit and approve the AI-generated profile.
+
+---
+
+# 7. SOCIAL ACCOUNT CONNECTION
+
+Create a dedicated "Connect Accounts" experience.
+
+Supported platforms:
+
+- Facebook
+- Instagram
+- TikTok
+- Snapchat
+
+The architecture must support official OAuth/API integrations.
+
+DO NOT hardcode fake API behavior.
+
+If real credentials are unavailable in the development environment, create a clean integration abstraction layer and realistic demo mode.
+
+The UI must clearly distinguish:
+
+- Connected
+- Not connected
+- Connection expired
+- Requires permission
+- Syncing
+- Error
+
+For Facebook/Instagram, prepare the system for:
+
+- Page Access Tokens
+- Page IDs
+- Instagram Business/Creator accounts
+- Publishing permissions
+- Comment access
+- Messaging access
+- Insights
+
+For TikTok and Snapchat, structure the integration layer around their official APIs and OAuth systems.
+
+Never ask users to paste secrets into unsafe frontend fields.
+
+---
+
+# 8. PAGE ACCESS TOKEN ANALYSIS
+
+Create a feature called:
+
+"Scan & Understand Page"
+
+When the user connects a supported page/account, the system should analyze available public/API-accessible information and generate a Brand Intelligence Profile.
+
+The AI analysis should attempt to understand:
+
+- Business category
+- Page identity
+- Content style
+- Audience type
+- Posting frequency
+- Common topics
+- Content formats
+- Engagement patterns
+- Brand tone
+- Best-performing content themes
+- Potential content gaps
+- Marketing opportunities
+
+Create a clear UI showing:
+
+"Analyzing your page..."
+
+Then display:
+
+- Brand identity
+- Audience insights
+- Content pillars
+- Content style
+- Recommended strategy
+- Growth opportunities
+
+Do not claim access to data that the connected API does not actually provide.
+
+---
+
+# 9. MAIN DASHBOARD
+
+Create a professional command-center dashboard.
+
+Top section:
+
+"Good morning, [Brand Name]"
+
+with an AI-generated summary.
+
+Display real-time or synchronized metrics:
+
+- Followers
+- Reach
+- Engagement
+- Likes
+- Comments
+- Shares
+- Views
+- Active campaigns
+- Scheduled posts
+- Unanswered comments/messages
+- Content generated this week
+
+Use modern charts.
+
+Include:
+
+## Performance Overview
+
+Interactive chart with:
+
+- Reach
+- Engagement
+- Followers
+- Views
+
+Allow:
+
+- Today
+- 7 days
+- 30 days
+- 90 days
+
+## AI Insights
+
+Examples:
+
+- "Your short-form video content is receiving higher engagement."
+- "Your audience appears more active during..."
+- "You have several comments that may require a response."
+- "A recent topic is gaining momentum."
+
+These must be generated from available data and clearly indicate when information is estimated.
+
+## Quick Actions
+
+Buttons:
+
+- Create Post
+- Generate Viral Idea
+- Generate Caption
+- Schedule Post
+- Analyze Content
+- Create Campaign
+- Review Comments
+
+---
+
+# 10. SECTION 1 — DESIGN & MEDIA STUDIO
+
+Create a complete AI content creation workspace.
+
+Name:
+
+"استوديو التصميم والميديا"
+
+Features:
+
+### AI Content Generator
+
+User chooses:
+
+- Platform
+- Content type
+- Goal
+- Topic
+- Product/service
+- Tone
+- Audience
+- Language
+
+Generate:
+
+- Post idea
+- Hook
+- Caption
+- Headline
+- CTA
+- Hashtags
+- Keywords
+
+### Content Formats
+
+Support:
+
+- Instagram post
+- Instagram Reel
+- Story
+- Facebook post
+- Facebook Reel
+- TikTok video concept
+- Snapchat content
+- Promotional post
+- Educational post
+- Engagement post
+- Product showcase
+- Restaurant offer
+- UGC concept
+
+### AI Design Generator
+
+Create an interface for:
+
+- Creative brief
+- Visual concept
+- Design prompt
+- Image generation
+- Thumbnail/cover generation
+- Social media templates
+
+Allow users to:
+
+- Generate
+- Regenerate
+- Edit
+- Duplicate
+- Save
+- Export
+- Schedule
+- Publish
+
+### Content Editor
+
+Build a modern content editor with:
+
+- Caption editor
+- Hashtag editor
+- Hook editor
+- CTA editor
+- Media preview
+- Platform preview
+
+Include separate previews for:
+
+Instagram
+Facebook
+TikTok
+Snapchat
+
+---
+
+# 11. SECTION 2 — MARKETING & PAID ADVERTISING
+
+Create:
+
+"التسويق والإعلانات الممولة"
+
+The AI should help users create advertising strategies.
+
+Inputs:
+
+- Campaign objective
+- Product/service
+- Budget
+- Target audience
+- Location
+- Duration
+- Platform
+- Desired result
+
+AI should generate:
+
+- Campaign strategy
+- Audience suggestions
+- Creative concepts
+- Ad copy
+- Headlines
+- CTAs
+- Testing ideas
+- Campaign structure
+- Budget allocation suggestions
+
+IMPORTANT:
+
+Do not automatically launch paid campaigns without explicit user confirmation and proper API authorization.
+
+Create an "AI Marketing Consultant" chat interface.
+
+The consultant should answer questions such as:
+
+- What content should I post today?
+- Why did this post perform poorly?
+- What campaign should I create?
+- How can I promote this offer?
+- What audience should I test?
+- Give me 5 Reel ideas.
+- Analyze this campaign.
+
+The chat should remember the current workspace's brand context.
+
+---
+
+# 12. SECTION 3 — AI AUTOMATION & INTERACTIVE MANAGER
+
+Create:
+
+"المدير الآلي والتفاعلي"
+
+This is the AI command center.
+
+The AI Manager should continuously assist the user with:
+
+- Content ideas
+- Trend opportunities
+- Posting recommendations
+- Content repurposing
+- Campaign ideas
+- Engagement opportunities
+- Comment prioritization
+- Weekly strategy
+- Content calendar suggestions
+
+Create an AI feed:
+
+"Today's Opportunities"
+
+Each opportunity should have:
+
+- Title
+- Reason
+- Suggested action
+- Content format
+- Priority
+- Generate button
+
+Examples:
+
+"Create a Reel around your most popular product."
+
+"Turn this customer question into educational content."
+
+"Your audience is highly engaged with this topic."
+
+Allow the user to:
+
+- Accept
+- Ignore
+- Save
+- Generate content
+- Schedule
+
+---
+
+# 13. SECTION 4 — COMMENT & MESSAGE RADAR
+
+Create:
+
+"رادار التعليقات والرد الذكي"
+
+This area should aggregate:
+
+- Comments
+- Replies
+- Direct messages where API permissions allow
+
+Display:
+
+- Platform
+- User
+- Message
+- Sentiment
+- Priority
+- Status
+- Suggested reply
+
+AI should classify messages:
+
+- Positive
+- Neutral
+- Negative
+- Question
+- Purchase intent
+- Complaint
+- Spam
+
+Create smart reply generation based on the Brand Voice.
+
+Example workflow:
+
+User selects a comment.
+
+AI generates:
+
+1. Professional response
+2. Friendly response
+3. Short response
+
+The user can:
+
+- Edit
+- Copy
+- Approve
+- Send
+
+IMPORTANT:
+
+Never automatically send a response unless the user explicitly enables an automation rule and the connected platform/API supports it.
+
+Create automation settings:
+
+- Auto-reply enabled/disabled
+- Allowed categories
+- Blocked words
+- Maximum daily replies
+- Require approval
+- Business hours
+
+---
+
+# 14. SECTION 5 — SMART PUBLISHING CALENDAR
+
+Create:
+
+"جدول النشر الذكي"
+
+Views:
+
+- Day
+- Week
+- Month
+
+Show scheduled posts with platform indicators.
+
+Features:
+
+- Drag & drop scheduling
+- Create post
+- Duplicate post
+- Reschedule
+- Delete
+- Edit
+- Preview
+- Publish now
+
+AI scheduling:
+
+The system should analyze historical performance data when available and suggest posting windows based on audience activity.
+
+Display:
+
+"Recommended posting time"
+
+with a confidence indicator based on available data.
+
+Never pretend that the recommendation is certain.
+
+---
+
+# 15. SECTION 6 — ACCOUNT CONNECTIONS & AUTO PUBLISHING
+
+Create:
+
+"ربط الحسابات والنشر التلقائي"
+
+Cards for:
+
+Facebook
+Instagram
+TikTok
+Snapchat
+
+Each card must show:
+
+- Platform icon
+- Account name
+- Connection status
+- Last synchronization
+- Permissions
+- Disconnect button
+- Reconnect button
+
+Allow:
+
+- Multi-platform publishing
+- Platform-specific captions
+- Platform-specific media
+- Cross-platform scheduling
+- Content adaptation
+
+Example:
+
+One content idea can become:
+
+Instagram Reel
+Facebook Reel
+TikTok video
+Snapchat Story
+
+AI should adapt the copy for each platform rather than simply duplicating the exact same text.
+
+---
+
+# 16. REAL-TIME ANALYTICS
+
+Create a dedicated analytics page.
+
+Display:
+
+- Followers
+- Follower growth
+- Reach
+- Impressions
+- Engagement rate
+- Likes
+- Comments
+- Shares
+- Saves
+- Video views
+- Profile visits
+- Link clicks
+- Campaign performance
+
+Charts:
+
+- Growth over time
+- Engagement over time
+- Platform comparison
+- Content-type performance
+- Best-performing posts
+- Audience activity
+
+Include filters:
+
+- Platform
+- Date
+- Content type
+- Campaign
+
+Create "Top Performing Content".
+
+For every post show:
+
+- Thumbnail
+- Platform
+- Date
+- Reach
+- Engagement
+- Views
+- Engagement rate
+
+AI analysis:
+
+"Why did this content perform well?"
+
+"How can we recreate this pattern?"
+
+---
+
+# 17. AI ENGINE ARCHITECTURE
+
+Use Google's AI capabilities where appropriate.
+
+Design the application around an AI service abstraction.
+
+Create services such as:
+
+- AIContentService
+- AIBrandAnalysisService
+- AITrendService
+- AIMarketingService
+- AIReplyService
+- AISchedulingService
+- AIAnalyticsService
+
+Do not scatter AI API calls throughout UI components.
+
+All AI requests should go through a controlled backend/service layer.
+
+Create structured prompts for each AI task.
+
+AI responses should preferably use structured JSON schemas.
+
+Validate AI outputs before rendering them.
+
+Handle:
+
+- Empty response
+- Invalid JSON
+- API errors
+- Rate limits
+- Timeout
+- Retry
+- Partial response
+
+---
+
+# 18. BACKEND ARCHITECTURE
+
+Build the project using a modern full-stack architecture.
+
+Recommended stack:
+
+Frontend:
+
+- React
+- TypeScript
+- Tailwind CSS
+- Modern component architecture
+
+Backend:
+
+- Node.js / server-side API routes
+- Secure server-side environment variables
+- REST or typed API architecture
+
+Database:
+
+Prefer:
+
+- PostgreSQL
+- Supabase-compatible architecture
+
+Use tables/models for:
+
+users
+workspaces
+brands
+brand_profiles
+social_accounts
+social_permissions
+content_items
+content_generations
+scheduled_posts
+published_posts
+comments
+messages
+ai_conversations
+ai_messages
+campaigns
+analytics_snapshots
+notifications
+automation_rules
+settings
+
+Implement proper relationships.
+
+Do not store access tokens in plaintext when avoidable.
+
+Encrypt sensitive credentials/tokens.
+
+Use row-level authorization so one user/workspace cannot access another workspace's data.
+
+---
+
+# 19. MULTI-TENANT WORKSPACE ARCHITECTURE
+
+Design the system as a multi-tenant SaaS.
+
+Each user can potentially have:
+
+- One or more workspaces
+- One or more brands
+- Multiple connected social accounts
+
+All data must be scoped by:
+
+user_id
+workspace_id
+brand_id
+
+Never allow cross-workspace data access.
+
+Prepare the architecture for future:
+
+- Team members
+- Roles
+- Permissions
+- Agencies managing multiple clients
+
+Possible roles:
+
+Owner
+Admin
+Editor
+Viewer
+
+---
+
+# 20. API INTEGRATION ARCHITECTURE
+
+Create an integrations layer.
+
+Example:
+
+/integrations/facebook
+/integrations/instagram
+/integrations/tiktok
+/integrations/snapchat
+
+Each integration should expose standardized methods such as:
+
+connect()
+disconnect()
+refreshToken()
+getProfile()
+getPages()
+getPosts()
+getComments()
+getMessages()
+getInsights()
+publishPost()
+schedulePost()
+
+The actual implementation should use official platform APIs.
+
+Never implement unofficial scraping or methods that violate platform policies.
+
+If API credentials are unavailable:
+
+Use a clearly labeled Demo Mode.
+
+Demo data must look realistic but must never be presented as real live data.
+
+---
+
+# 21. SECURITY
+
+Implement strong security architecture.
+
+Requirements:
+
+- Never expose API secrets in frontend
+- Server-side token handling
+- Input validation
+- Rate limiting architecture
+- Authorization middleware
+- CSRF protection where applicable
+- Secure cookies
+- XSS-safe rendering
+- Sanitized AI-generated content
+- Secure OAuth callback handling
+- Audit logs for sensitive actions
+
+For access tokens:
+
+- Encrypt at rest
+- Restrict access
+- Never display full tokens
+- Never log secrets
+
+---
+
+# 22. SETTINGS
+
+Create a complete Settings area.
+
+Sections:
+
+### Account
+- Name
+- Email
+- Avatar
+- Language
+
+### Appearance
+- Dark mode
+- Light mode
+- System mode
+- Accent settings
+
+### Brand
+- Brand identity
+- Tone
+- Audience
+- Content pillars
+
+### Social Accounts
+- Connected accounts
+- Permissions
+
+### AI
+- AI preferences
+- Default tone
+- Creativity level
+- Default language
+
+### Automation
+- Auto publishing
+- Auto reply
+- Approval requirements
+- Notification settings
+
+### Notifications
+- Email
+- In-app
+- Campaign alerts
+- Content alerts
+- Comment alerts
+
+---
+
+# 23. NOTIFICATION CENTER
+
+Create a notification center.
+
+Notification types:
+
+- New comment
+- New message
+- Content published
+- Publishing failed
+- Campaign update
+- AI recommendation
+- Connection expired
+- Scheduled post reminder
+
+Support:
+
+- Read/unread
+- Mark all as read
+- Notification filtering
+
+---
+
+# 24. DATABASE AND DEMO MODE
+
+The app must work even before all external social APIs are configured.
+
+Create Demo Mode with realistic sample data.
+
+Demo Mode should demonstrate:
+
+- Dashboard analytics
+- Social accounts
+- Comments
+- Messages
+- Scheduled posts
+- AI insights
+- Campaigns
+- Content generation
+
+But clearly label demo information as:
+
+"Demo Data"
+
+Do not mix demo and production data.
+
+---
+
+# 25. ERROR HANDLING
+
+Every asynchronous operation must have:
+
+- Loading state
+- Success state
+- Error state
+- Retry option
+
+Examples:
+
+Failed AI generation
+Failed social connection
+Failed publishing
+Failed analytics synchronization
+
+Never leave the user with a blank screen.
+
+---
+
+# 26. EMPTY STATES
+
+Design polished empty states.
+
+Example:
+
+"No social accounts connected yet."
+
+CTA:
+
+"Connect your first account"
+
+Example:
+
+"No scheduled content."
+
+CTA:
+
+"Create your first post"
+
+Example:
+
+"No comments requiring attention."
+
+Display a positive status.
+
+---
+
+# 27. MOBILE EXPERIENCE
+
+The application must be fully responsive.
+
+On mobile:
+
+- Sidebar becomes a drawer
+- Cards stack vertically
+- Charts remain readable
+- Content editor adapts to small screens
+- Calendar becomes mobile-friendly
+- Tables become cards or horizontally scrollable
+- AI chat becomes full-screen
+- Bottom navigation may be used for core sections
+
+Do not simply shrink the desktop UI.
+
+Design mobile layouts intentionally.
+
+---
+
+# 28. PERFORMANCE
+
+Optimize for:
+
+- Fast initial loading
+- Lazy-loaded heavy components
+- Optimized images
+- API caching
+- Debounced search
+- Efficient database queries
+- Pagination
+- Virtualization for large lists where necessary
+
+Avoid unnecessary API requests.
+
+---
+
+# 29. UX DETAILS
+
+Add polished interactions:
+
+- Toast messages
+- Tooltips
+- Skeleton loaders
+- Confirmation dialogs
+- Keyboard-friendly interactions
+- Search
+- Filters
+- Sort
+- Pagination
+- Undo where appropriate
+- Copy buttons
+- Regenerate buttons
+- Save buttons
+
+AI-generated content should always show:
+
+- Generate
+- Regenerate
+- Edit
+- Save
+- Copy
+- Schedule
+- Publish
+
+---
+
+# 30. DASHBOARD SIDEBAR
+
+The primary navigation must contain exactly these six major product sections:
+
+1. استوديو التصميم والميديا
+2. التسويق والإعلانات الممولة
+3. المدير الآلي والتفاعلي
+4. رادار التعليقات والرد الذكي
+5. جدول النشر الذكي
+6. ربط الحسابات والنشر التلقائي
+
+Also include secondary navigation for:
+
+- Dashboard
+- Analytics
+- Notifications
+- Settings
+- Profile
+
+Highlight the currently active section.
+
+---
+
+# 31. AI CHAT INTERFACE
+
+Create a premium AI assistant interface.
+
+Name:
+
+"RestoViral AI Consultant"
+
+Features:
+
+- Conversation history
+- New conversation
+- Suggested prompts
+- Streaming response UI
+- Copy response
+- Regenerate
+- Attach content where supported
+- Context awareness
+
+The assistant should understand:
+
+- Current brand
+- Industry
+- Audience
+- Content pillars
+- Connected platforms
+- Analytics
+- Campaigns
+
+The user should be able to ask:
+
+"Create 5 Reel ideas for this week."
+
+"Analyze my latest content."
+
+"Write a caption for this product."
+
+"Give me a campaign strategy."
+
+"Which content should I publish today?"
+
+---
+
+# 32. CONTENT WORKFLOW
+
+Implement the following ideal workflow:
+
+User enters the platform
+↓
+Selects workspace
+↓
+Brand context is loaded
+↓
+Connected accounts are synchronized
+↓
+AI analyzes available information
+↓
+Dashboard shows current performance
+↓
+AI suggests opportunities
+↓
+User generates content
+↓
+User edits content
+↓
+User previews content
+↓
+User schedules or publishes
+↓
+Performance is tracked
+↓
+AI analyzes results
+↓
+AI recommends the next content
+
+The system should create a continuous feedback loop.
+
+---
+
+# 33. DATA VISUALIZATION
+
+Use professional charts.
+
+Avoid unnecessary chart overload.
+
+Each chart must answer a useful business question.
+
+Examples:
+
+"How is engagement changing?"
+
+"Which platform performs best for this content type?"
+
+"When is the audience most active?"
+
+"Which content generated the most reach?"
+
+Use accessible chart labels and responsive layouts.
+
+---
+
+# 34. ACCESSIBILITY
+
+Support:
+
+- Keyboard navigation
+- Proper labels
+- Accessible buttons
+- Sufficient contrast
+- Screen-reader-friendly structure
+- Focus states
+- RTL accessibility
+
+---
+
+# 35. PROJECT STRUCTURE
+
+Organize the code professionally.
+
+Use a scalable structure such as:
+
+/app
+/components
+/features
+/services
+/lib
+/hooks
+/types
+/api
+/integrations
+/ai
+/database
+/utils
+/styles
+
+Keep UI components separate from business logic.
+
+Do not place the entire application in one huge file.
+
+Use reusable components.
+
+---
+
+# 36. ENVIRONMENT VARIABLES
+
+Create a secure environment configuration architecture.
+
+Examples:
+
+GOOGLE_AI_API_KEY
+DATABASE_URL
+SUPABASE_URL
+SUPABASE_ANON_KEY
+SUPABASE_SERVICE_ROLE_KEY
+
+Social API credentials should also be environment-based.
+
+Never hardcode secrets.
+
+Provide a safe `.env.example`.
+
+---
+
+# 37. DEVELOPMENT MODE
+
+If an external integration cannot be completed in the current environment:
+
+DO NOT remove the feature.
+
+Instead:
+
+1. Build the complete UI.
+2. Build the service interface.
+3. Build the API route.
+4. Build the data model.
+5. Build the error/loading states.
+6. Implement Demo Mode.
+7. Clearly mark the integration as "Not configured".
+
+This allows real credentials to be added later without redesigning the application.
+
+---
+
+# 38. REAL-TIME ARCHITECTURE
+
+Where supported, prepare for real-time updates.
+
+Examples:
+
+- New comments
+- New messages
+- Publishing status
+- Analytics synchronization
+- Notifications
+
+Use WebSockets, Server-Sent Events, or a compatible realtime backend when appropriate.
+
+Do not simulate real-time data in production mode.
+
+---
+
+# 39. ADMIN / SYSTEM OBSERVABILITY
+
+Prepare an internal architecture for:
+
+- Error logging
+- API failures
+- AI request failures
+- Social integration failures
+- Publishing failures
+- Usage tracking
+
+Do not expose internal administration functionality to normal users unless explicitly required.
+
+---
+
+# 40. FINAL QUALITY REQUIREMENTS
+
+Before considering the application complete, verify:
+
+- Authentication works.
+- Routing works.
+- RTL works.
+- LTR works.
+- Dark mode works.
+- Light mode works.
+- Responsive layouts work.
+- Dashboard works.
+- All six major sections work.
+- AI generation architecture works.
+- Demo mode works.
+- Social integration architecture works.
+- Analytics work with demo data.
+- Scheduling UI works.
+- Comments UI works.
+- AI replies work in demo mode.
+- Settings work.
+- Notifications work.
+- Error states exist.
+- Loading states exist.
+- Empty states exist.
+- No broken buttons.
+- No fake links.
+- No console errors.
+- No exposed secrets.
+- No hardcoded production credentials.
+- No giant monolithic components.
+- No unnecessary placeholder sections.
+
+---
+
+# 41. IMPORTANT IMPLEMENTATION RULE
+
+Do not stop after generating the interface.
+
+Actually implement the application's logic and architecture.
+
+When a feature cannot be fully connected because an external API requires credentials, implement the complete integration-ready architecture and Demo Mode instead.
+
+Do not replace functionality with:
+
+"Coming Soon"
+
+unless the feature genuinely requires unavailable external infrastructure.
+
+---
+
+# 42. FINAL UI EXPECTATION
+
+The final product should look like a real premium AI SaaS application that could be presented to:
+
+- Restaurants
+- Café owners
+- Content creators
+- Freelancers
+- Agencies
+- E-commerce businesses
+
+It should feel:
+
+Modern
+Fast
+Intelligent
+Professional
+Simple
+Powerful
+Trustworthy
+
+The most important user experience principle is:
+
+"Complex AI capabilities should feel simple to use."
+
+The user should not need to understand APIs, AI models, tokens, databases, or technical concepts.
+
+The interface should guide the user naturally from:
+
+Brand → Content → Publishing → Engagement → Analytics → Optimization.
+
+---
+
+# 43. BUILD EXECUTION ORDER
+
+Build the project in this order:
+
+PHASE 1:
+Application shell, routing, theme system, RTL/LTR system, responsive layout.
+
+PHASE 2:
+Authentication and onboarding.
+
+PHASE 3:
+Workspace, brand profile, and database architecture.
+
+PHASE 4:
+Dashboard and analytics with Demo Mode.
+
+PHASE 5:
+Design & Media Studio.
+
+PHASE 6:
+AI Marketing Consultant.
+
+PHASE 7:
+AI Interactive Manager.
+
+PHASE 8:
+Comment & Message Radar.
+
+PHASE 9:
+Smart Publishing Calendar.
+
+PHASE 10:
+Social account integrations architecture.
+
+PHASE 11:
+Real-time analytics architecture.
+
+PHASE 12:
+Notifications and settings.
+
+PHASE 13:
+Security, validation, performance optimization, error handling.
+
+PHASE 14:
+Final UX polish and responsive testing.
+
+---
+
+# 44. IMPORTANT AI PRODUCT BEHAVIOR
+
+The AI should NOT simply generate generic marketing text.
+
+It must use the user's:
+
+- Brand identity
+- Industry
+- Location
+- Audience
+- Content pillars
+- Tone
+- Products
+- Services
+- Platform
+- Historical performance
+
+to personalize its output.
+
+For example, a restaurant in Cairo should receive different content recommendations than a software company or fashion store.
+
+Every AI feature should be context-aware.
+
+---
+
+# 45. START NOW
+
+Start by creating the actual RestoViral AI application.
+
+First establish the complete project architecture and design system.
+
+Then implement the core application shell, authentication, onboarding, dashboard, database models, AI service abstraction, Demo Mode, and all six major product sections.
+
+Do not provide only an explanation of how to build it.
+
+Build the application itself.
+
+When you encounter a dependency that requires external credentials, create the correct integration interface and Demo Mode so the application remains functional.
+
+Keep the code clean, modular, scalable, secure, and production-oriented.
+
+The final result must be a complete RestoViral AI web application, not a landing page.
